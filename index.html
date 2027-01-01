@@ -8,7 +8,7 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Playfair Display, Dancing Script & Poppins -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -54,7 +54,7 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.9s ease, visibility 0.9s ease;
+      transition: opacity 0.85s ease, visibility 0.85s ease;
     }
 
     .screen.active {
@@ -73,16 +73,14 @@
       z-index: 0;
     }
 
-    /* Brilho sutil no título da Tela 1 */
     .pink-glow {
       text-shadow:
-        0 0 18px rgba(255, 77, 148, 0.75),
-        0 0 40px rgba(255, 130, 180, 0.45);
+        0 0 18px rgba(255, 77, 148, 0.78),
+        0 0 42px rgba(255, 130, 180, 0.45);
     }
 
-    /* Botão branco elegante da Tela 1 */
     .btn-white-start {
-      transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
     }
     .btn-white-start:hover {
       transform: translateY(-2px) scale(1.04);
@@ -93,11 +91,11 @@
       transform: scale(0.98);
     }
 
-    /* Animação fade-in das fotos (saindo do modo invisível) */
+    /* Fade-in sequencial das fotos */
     .photo-reveal {
       opacity: 0;
       transform: translateY(28px) scale(0.96);
-      transition: opacity 1s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.95s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .photo-reveal.visible {
@@ -105,10 +103,10 @@
       transform: translateY(0) scale(1);
     }
 
-    /* Estilo Polaroid / Card de foto */
     .photo-card {
       background: #ffffff;
       border-radius: 18px;
+      overflow: hidden;
       box-shadow: 0 14px 35px rgba(255, 77, 148, 0.14), 0 4px 12px rgba(0, 0, 0, 0.06);
       transition: transform 0.35s ease, box-shadow 0.35s ease;
     }
@@ -118,22 +116,14 @@
       box-shadow: 0 20px 42px rgba(255, 77, 148, 0.22), 0 6px 16px rgba(0, 0, 0, 0.08);
     }
 
-    /* Overlay discreto para upload de foto */
-    .upload-overlay {
-      opacity: 0;
-      transition: opacity 0.25s ease;
-    }
-    .photo-frame:hover .upload-overlay,
-    .photo-frame:focus-within .upload-overlay {
-      opacity: 1;
-    }
-    @media (max-width: 768px) {
-      .upload-badge-mobile {
-        opacity: 0.92;
-      }
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
-    /* Animação de pulso no botão de Play */
+    /* Pulso no botão grande de Play */
     @keyframes pulsePink {
       0%, 100% {
         box-shadow: 0 0 0 0 rgba(255, 77, 148, 0.55);
@@ -147,17 +137,17 @@
       animation: pulsePink 2s infinite;
     }
 
-    /* Corações flutuantes sutis nas telas 2 e 3 */
+    /* Corações flutuantes */
     @keyframes floatUp {
       0% {
         transform: translateY(0) rotate(0deg);
         opacity: 0;
       }
       15% {
-        opacity: 0.5;
+        opacity: 0.45;
       }
       85% {
-        opacity: 0.4;
+        opacity: 0.35;
       }
       100% {
         transform: translateY(-100vh) rotate(25deg);
@@ -183,6 +173,7 @@
       border-radius: 20px;
       background: #111;
     }
+
     .video-aspect iframe,
     .video-aspect > div {
       position: absolute;
@@ -192,13 +183,14 @@
       height: 100% !important;
     }
 
-    /* Botão final animado */
+    /* Botão final */
     .fade-in-btn {
       opacity: 0;
       transform: translateY(16px);
       pointer-events: none;
       transition: opacity 0.8s ease, transform 0.8s ease;
     }
+
     .fade-in-btn.show {
       opacity: 1;
       transform: translateY(0);
@@ -208,17 +200,12 @@
 </head>
 <body class="bg-black text-white">
 
-  <!-- Input de arquivo oculto reutilizado para trocar qualquer foto -->
-  <input type="file" id="globalPhotoInput" accept="image/*" class="hidden" />
-
   <!-- =========================================================
        TELA 1: INÍCIO (Fundo preto + fogos rosa + contador)
        ========================================================= -->
   <section id="screen1" class="screen active bg-black flex flex-col items-center justify-center px-5 py-10">
-    <!-- Canvas dos fogos de artifício -->
     <canvas id="fireworksCanvas"></canvas>
 
-    <!-- Conteúdo central sobre os fogos -->
     <div class="relative z-10 max-w-3xl w-full text-center flex flex-col items-center">
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-500/15 border border-pink-400/30 text-pink-200 text-xs sm:text-sm tracking-widest uppercase mb-6 backdrop-blur-sm">
         <span>✨</span>
@@ -260,7 +247,7 @@
         </div>
       </div>
 
-      <!-- Botão branco para ir para a Tela 2 -->
+      <!-- Botão branco -->
       <button
         id="btnGoScreen2"
         type="button"
@@ -279,201 +266,98 @@
        TELA 2: GALERIA DE 2026 (6 fotos) + MÚSICA 1
        ========================================================= -->
   <section id="screen2" class="screen bg-white text-neutral-900">
-    <!-- Corações sutis flutuando -->
     <div id="heartsLayer2" aria-hidden="true"></div>
 
     <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-      <!-- Cabeçalho -->
       <header class="text-center mb-10 sm:mb-14">
         <span class="inline-block text-pink-500 text-2xl sm:text-3xl mb-2">💖</span>
-        <h2 class="font-serif-title text-2xl sm:text-4xl md:text-5xl font-bold text-neutral-900 tracking-tight leading-tight">
+        <h2 class="font-serif-title text-2xl sm:text-4xl md:text-5xl font-bold text-neutral-900 tracking-wide">
           FOTOS DE 2026 DE EU E VOCÊ AMOR
         </h2>
-        <div class="w-24 h-1 bg-gradient-to-r from-pink-300 via-pink-500 to-pink-300 mx-auto mt-5 rounded-full"></div>
-        <p class="mt-3 text-xs sm:text-sm text-neutral-500">
-          Dica: clique em qualquer foto para adicionar ou trocar pelas nossas fotos reais 📸
-        </p>
+        <div class="w-24 h-1 bg-gradient-to-r from-pink-400 to-rose-500 mx-auto mt-4 rounded-full"></div>
       </header>
 
-      <!-- Grade com 6 fotos que aparecem uma por uma -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-16 sm:mb-20">
-        <!-- Foto 1 -->
-        <div class="photo-reveal photo-card p-3 sm:p-4" data-delay="0">
-          <div class="photo-frame relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-pink-50 cursor-pointer group" onclick="triggerPhotoUpload('img2_1')">
-            <img
-              id="img2_1"
-              src="foto2.jpg.jpeg"
-              onerror="this.onerror=null; this.src='https://placehold.co/600x750/ffe4ef/e0218a?text=Nossa+Foto+1+%E2%9D%A4%EF%B8%8F';"
-              alt="Foto 1 de 2026"
-              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-            <div class="upload-overlay upload-badge-mobile absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-black/70 via-black/35 to-transparent flex items-center justify-center">
-              <span class="text-white text-xs font-medium bg-pink-500/85 px-3 py-1 rounded-full backdrop-blur-sm">
-                📷 Trocar foto
-              </span>
-            </div>
-          </div>
-          <p class="font-script text-center text-xl text-pink-600 mt-3">Nosso começo ✨</p>
+      <!-- 6 fotos aparecendo uma por uma (foto1.jpg a foto6.jpg) -->
+      <div id="gallery2026" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <div class="photo-reveal photo-card aspect-[3/4]">
+          <img src="foto1.jpg" alt="Foto 1 de 2026" onerror="handlePhotoError(this, 'foto1.jpg')" />
         </div>
-
-        <!-- Foto 2 -->
-        <div class="photo-reveal photo-card p-3 sm:p-4" data-delay="1">
-          <div class="photo-frame relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-pink-50 cursor-pointer group" onclick="triggerPhotoUpload('img2_2')">
-            <img
-              id="img2_2"
-              src="foto3.jpg.jpeg"
-              onerror="this.onerror=null; this.src='https://placehold.co/600x750/ffd6e7/d61c7b?text=Nossa+Foto+2+%F0%9F%92%96';"
-              alt="Foto 2 de 2026"
-              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-            <div class="upload-overlay upload-badge-mobile absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-black/70 via-black/35 to-transparent flex items-center justify-center">
-              <span class="text-white text-xs font-medium bg-pink-500/85 px-3 py-1 rounded-full backdrop-blur-sm">
-                📷 Trocar foto
-              </span>
-            </div>
-          </div>
-          <p class="font-script text-center text-xl text-pink-600 mt-3">Seu sorriso lindo 💖</p>
+        <div class="photo-reveal photo-card aspect-[3/4]">
+          <img src="foto2.jpg" alt="Foto 2 de 2026" onerror="handlePhotoError(this, 'foto2.jpg')" />
         </div>
-
-        <!-- Foto 3 -->
-        <div class="photo-reveal photo-card p-3 sm:p-4" data-delay="2">
-          <div class="photo-frame relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-pink-50 cursor-pointer group" onclick="triggerPhotoUpload('img2_3')">
-            <img
-              id="img2_3"
-              src="foto4.jpg.jpeg"
-              onerror="this.onerror=null; this.src='https://placehold.co/600x750/ffeaf2/e0218a?text=Nossa+Foto+3+%F0%9F%A5%B0';"
-              alt="Foto 3 de 2026"
-              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-            <div class="upload-overlay upload-badge-mobile absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-black/70 via-black/35 to-transparent flex items-center justify-center">
-              <span class="text-white text-xs font-medium bg-pink-500/85 px-3 py-1 rounded-full backdrop-blur-sm">
-                📷 Trocar foto
-              </span>
-            </div>
-          </div>
-          <p class="font-script text-center text-xl text-pink-600 mt-3">Momentos inesquecíveis 🥹</p>
+        <div class="photo-reveal photo-card aspect-[3/4]">
+          <img src="foto3.jpg" alt="Foto 3 de 2026" onerror="handlePhotoError(this, 'foto3.jpg')" />
         </div>
-
-        <!-- Foto 4 -->
-        <div class="photo-reveal photo-card p-3 sm:p-4" data-delay="3">
-          <div class="photo-frame relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-pink-50 cursor-pointer group" onclick="triggerPhotoUpload('img2_4')">
-            <img
-              id="img2_4"
-              src="foto5.jpg.jpeg"
-              onerror="this.onerror=null; this.src='https://placehold.co/600x750/ffd9ea/c9186e?text=Nossa+Foto+4+%F0%9F%92%95';"
-              alt="Foto 4 de 2026"
-              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-            <div class="upload-overlay upload-badge-mobile absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-black/70 via-black/35 to-transparent flex items-center justify-center">
-              <span class="text-white text-xs font-medium bg-pink-500/85 px-3 py-1 rounded-full backdrop-blur-sm">
-                📷 Trocar foto
-              </span>
-            </div>
-          </div>
-          <p class="font-script text-center text-xl text-pink-600 mt-3">Meu lugar favorito é você 💕</p>
+        <div class="photo-reveal photo-card aspect-[3/4]">
+          <img src="foto4.jpg" alt="Foto 4 de 2026" onerror="handlePhotoError(this, 'foto4.jpg')" />
         </div>
-
-        <!-- Foto 5 -->
-        <div class="photo-reveal photo-card p-3 sm:p-4" data-delay="4">
-          <div class="photo-frame relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-pink-50 cursor-pointer group" onclick="triggerPhotoUpload('img2_5')">
-            <img
-              id="img2_5"
-              src="foto6.jpg.jpeg"
-              onerror="this.onerror=null; this.src='https://placehold.co/600x750/ffe0ee/e0218a?text=Nossa+Foto+5+%F0%9F%8C%B8';"
-              alt="Foto 5 de 2026"
-              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-            <div class="upload-overlay upload-badge-mobile absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-black/70 via-black/35 to-transparent flex items-center justify-center">
-              <span class="text-white text-xs font-medium bg-pink-500/85 px-3 py-1 rounded-full backdrop-blur-sm">
-                📷 Trocar foto
-              </span>
-            </div>
-          </div>
-          <p class="font-script text-center text-xl text-pink-600 mt-3">Nosso 2026 especial 🌸</p>
+        <div class="photo-reveal photo-card aspect-[3/4]">
+          <img src="foto5.jpg" alt="Foto 5 de 2026" onerror="handlePhotoError(this, 'foto5.jpg')" />
         </div>
-
-        <!-- Foto 6 -->
-        <div class="photo-reveal photo-card p-3 sm:p-4" data-delay="5">
-          <div class="photo-frame relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-pink-50 cursor-pointer group" onclick="triggerPhotoUpload('img2_6')">
-            <img
-              id="img2_6"
-              src="foto7.jpg.jpeg"
-              onerror="this.onerror=null; this.src='https://placehold.co/600x750/ffcee3/d61c7b?text=Nossa+Foto+6+%E2%9D%A4%EF%B8%8F';"
-              alt="Foto 6 de 2026"
-              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-            <div class="upload-overlay upload-badge-mobile absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-black/70 via-black/35 to-transparent flex items-center justify-center">
-              <span class="text-white text-xs font-medium bg-pink-500/85 px-3 py-1 rounded-full backdrop-blur-sm">
-                📷 Trocar foto
-              </span>
-            </div>
-          </div>
-          <p class="font-script text-center text-xl text-pink-600 mt-3">Pra sempre nós dois ❤️</p>
+        <div class="photo-reveal photo-card aspect-[3/4]">
+          <img src="foto6.jpg" alt="Foto 6 de 2026" onerror="handlePhotoError(this, 'foto6.jpg')" />
         </div>
       </div>
 
-      <!-- Seção da Música 1 -->
-      <div class="max-w-3xl mx-auto bg-gradient-to-br from-pink-50 via-white to-pink-50 border border-pink-200 rounded-3xl p-6 sm:p-10 shadow-xl text-center">
-        <div class="inline-flex items-center gap-2 text-pink-600 text-xs uppercase tracking-widest font-semibold mb-3">
-          <span>🎵</span>
-          <span>Trilha do nosso ano</span>
-          <span>🎵</span>
-        </div>
-
-        <h3 class="font-serif-title text-xl sm:text-3xl font-bold text-neutral-900 leading-snug mb-6">
+      <!-- Bloco da Música 1 -->
+      <div class="mt-16 sm:mt-20 max-w-2xl mx-auto bg-pink-50/80 border border-pink-200/80 rounded-3xl p-6 sm:p-10 text-center shadow-lg">
+        <h3 class="font-serif-title text-lg sm:text-2xl font-bold text-neutral-900 leading-snug">
           A MUSICA QUE MARCOU O MEU ANO COM VOCÊ AMOR QUE OUVI TODOS OS SANTOS DIAS ESCUTE AMOR
         </h3>
 
-        <!-- Player YouTube 1 com botão de Play grande por cima -->
-        <div class="relative rounded-2xl overflow-hidden shadow-2xl border-2 border-pink-200">
-          <div class="video-aspect">
-            <div id="ytPlayer1"></div>
-          </div>
-
-          <!-- Capa com botão Play grande chamativo -->
-          <div
-            id="playOverlay1"
-            class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/35 flex flex-col items-center justify-center p-4 cursor-pointer transition-opacity duration-500"
-            onclick="startSong1()"
+        <!-- Botão grande de Play -->
+        <div class="mt-7 flex flex-col items-center justify-center gap-3">
+          <button
+            id="bigPlayBtn"
+            type="button"
+            class="play-pulse w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-br from-pink-500 to-rose-600 text-white flex items-center justify-center shadow-2xl hover:scale-105 active:scale-95 transition-transform cursor-pointer"
+            aria-label="Tocar música"
           >
-            <button
-              type="button"
-              aria-label="Tocar música"
-              class="play-pulse w-20 h-20 sm:w-28 sm:h-28 rounded-full bg-gradient-to-br from-pink-500 to-rose-600 text-white flex items-center justify-center shadow-2xl hover:scale-105 transition-transform"
-            >
-              <svg class="w-10 h-10 sm:w-14 sm:h-14 ml-1.5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M8 5v14l11-7z" />
-              </svg>
-            </button>
-            <span class="mt-4 text-white text-sm sm:text-base font-medium tracking-wide drop-shadow">
-              Aperta o play, amor ❤️
-            </span>
+            <svg id="playIcon" class="w-11 h-11 sm:w-12 sm:h-12 ml-1" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            <svg id="pauseIcon" class="w-11 h-11 sm:w-12 sm:h-12 hidden" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+            </svg>
+          </button>
+          <span id="music1Status" class="text-sm font-medium text-pink-700">
+            Toque no play para escutar ❤️
+          </span>
+        </div>
+
+        <!-- Player YouTube 1 -->
+        <div class="mt-7 video-aspect shadow-md">
+          <div id="ytPlayer1"></div>
+        </div>
+
+        <!-- Progresso da música 1 -->
+        <div class="mt-5">
+          <div class="w-full h-2 bg-pink-200 rounded-full overflow-hidden">
+            <div id="music1ProgressBar" class="h-full bg-gradient-to-r from-pink-500 to-rose-600 w-0 transition-all duration-500"></div>
+          </div>
+          <div class="flex justify-between text-xs text-neutral-500 mt-1.5">
+            <span id="music1Current">0:00</span>
+            <span id="music1Duration">0:00</span>
           </div>
         </div>
 
-        <p id="song1Status" class="mt-4 text-sm text-pink-600 font-medium">
-          Quando a música terminar, o próximo botão vai aparecer aqui ✨
-        </p>
-
-        <!-- Botão que aparece automaticamente quando a música termina -->
-        <div id="btnNextWrapper" class="fade-in-btn mt-8">
+        <!-- Botão AGORA CLIQUE AQUI AMOR (aparece após ouvir tudo) -->
+        <div class="mt-8 flex flex-col items-center gap-2">
           <button
             id="btnGoScreen3"
             type="button"
-            class="bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 text-white font-semibold text-sm sm:text-base tracking-wider uppercase px-8 sm:px-10 py-4 rounded-full shadow-lg hover:shadow-pink-400/50 hover:scale-105 transition-all cursor-pointer"
+            class="fade-in-btn bg-gradient-to-r from-pink-500 to-rose-600 text-white font-bold text-sm sm:text-base tracking-[0.16em] uppercase px-9 py-4 rounded-full shadow-xl hover:brightness-105 cursor-pointer"
           >
-            AGORA CLIQUE AQUI AMOR ❤️
+            AGORA CLIQUE AQUI AMOR
           </button>
-        </div>
 
-        <!-- Opção discreta para avançar caso queira antes ou se o navegador bloquear o evento -->
-        <div class="mt-5">
+          <!-- Atalho discreto caso queira avançar antes do fim -->
           <button
+            id="btnSkipMusic1"
             type="button"
-            onclick="goToScreen3()"
-            class="text-xs text-neutral-400 hover:text-pink-500 underline underline-offset-4 transition-colors cursor-pointer"
+            class="text-[11px] text-neutral-400 hover:text-pink-600 underline underline-offset-4 transition-colors cursor-pointer"
           >
-            Quero ir para a próxima surpresa agora
+            Já ouvi / ir para a surpresa final
           </button>
         </div>
       </div>
@@ -481,120 +365,68 @@
   </section>
 
   <!-- =========================================================
-       TELA 3: CARTA FINAL + 3 FOTOS LADO A LADO + MÚSICA 2
+       TELA 3: DECLARAÇÃO FINAL (3 fotos lado a lado + Música 2)
        ========================================================= -->
-  <section id="screen3" class="screen bg-gradient-to-b from-white via-[#fff5f9] to-[#ffeaf3] text-neutral-900">
-    <!-- Corações sutis flutuando -->
+  <section id="screen3" class="screen bg-gradient-to-b from-pink-50 via-white to-pink-100/70 text-neutral-900">
     <div id="heartsLayer3" aria-hidden="true"></div>
 
     <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-      <!-- Cabeçalho -->
-      <header class="text-center mb-10 sm:mb-12">
-        <span class="font-script text-3xl sm:text-5xl text-pink-600 block mb-2">
-          Para a minha princesa
-        </span>
-        <h2 class="font-serif-title text-2xl sm:text-4xl font-bold text-neutral-900">
-          2027 é todinho nosso ❤️
-        </h2>
-        <div class="w-24 h-1 bg-gradient-to-r from-pink-300 via-pink-500 to-pink-300 mx-auto mt-4 rounded-full"></div>
-      </header>
+      <div class="text-center mb-8">
+        <span class="font-script text-3xl sm:text-5xl text-pink-600">Para o amor da minha vida</span>
+      </div>
 
-      <!-- 3 Fotos lado a lado (responsivas no celular) -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7 mb-12">
-        <!-- Foto Final 1 -->
-        <div class="photo-reveal-3 photo-card p-3 sm:p-4">
-          <div class="photo-frame relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-pink-50 cursor-pointer group" onclick="triggerPhotoUpload('img3_1')">
-            <img
-              id="img3_1"
-              src="foto8.jpg.jpg"
-              onerror="this.onerror=null; this.src='https://placehold.co/600x750/ffe0ee/e0218a?text=Foto+Especial+1+%F0%9F%92%96';"
-              alt="Foto especial 1"
-              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-            <div class="upload-overlay upload-badge-mobile absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-black/70 via-black/35 to-transparent flex items-center justify-center">
-              <span class="text-white text-xs font-medium bg-pink-500/85 px-3 py-1 rounded-full backdrop-blur-sm">
-                📷 Trocar foto
-              </span>
-            </div>
-          </div>
+      <!-- 3 fotos lado a lado (foto7.jpg, foto8.jpg, foto9.jpg) -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-6">
+        <div class="photo-card aspect-[3/4]">
+          <img src="foto7.jpg" alt="Foto 7" onerror="handlePhotoError(this, 'foto7.jpg')" />
         </div>
-
-        <!-- Foto Final 2 -->
-        <div class="photo-reveal-3 photo-card p-3 sm:p-4">
-          <div class="photo-frame relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-pink-50 cursor-pointer group" onclick="triggerPhotoUpload('img3_2')">
-            <img
-              id="img3_2"
-              src="foto9.jpg.jpg"
-              onerror="this.onerror=null; this.src='https://placehold.co/600x750/ffd1e5/d61c7b?text=Foto+Especial+2+%E2%9D%A4%EF%B8%8F';"
-              alt="Foto especial 2"
-              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-            <div class="upload-overlay upload-badge-mobile absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-black/70 via-black/35 to-transparent flex items-center justify-center">
-              <span class="text-white text-xs font-medium bg-pink-500/85 px-3 py-1 rounded-full backdrop-blur-sm">
-                📷 Trocar foto
-              </span>
-            </div>
-          </div>
+        <div class="photo-card aspect-[3/4]">
+          <img src="foto8.jpg" alt="Foto 8" onerror="handlePhotoError(this, 'foto8.jpg')" />
         </div>
-
-        <!-- Foto Final 3 (espaço extra com fallback visual e upload por clique) -->
-        <div class="photo-reveal-3 photo-card p-3 sm:p-4">
-          <div class="photo-frame relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-pink-50 cursor-pointer group" onclick="triggerPhotoUpload('img3_3')">
-            <img
-              id="img3_3"
-              src="https://placehold.co/600x750/ffe6f1/e0218a?text=Adicionar+Foto+3+%F0%9F%92%95"
-              onerror="this.onerror=null; this.src='https://placehold.co/600x750/ffe6f1/e0218a?text=Adicionar+Foto+3+%F0%9F%92%95';"
-              alt="Foto especial 3"
-              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-            <div class="upload-overlay upload-badge-mobile absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-black/70 via-black/35 to-transparent flex items-center justify-center">
-              <span class="text-white text-xs font-medium bg-pink-500/85 px-3 py-1 rounded-full backdrop-blur-sm">
-                📷 Trocar foto
-              </span>
-            </div>
-          </div>
+        <div class="photo-card aspect-[3/4]">
+          <img src="foto9.jpg" alt="Foto 9" onerror="handlePhotoError(this, 'foto9.jpg')" />
         </div>
       </div>
 
-      <!-- Player da segunda música (YouTube) -->
-      <div class="max-w-2xl mx-auto mb-12 bg-white/90 backdrop-blur-sm border border-pink-200 rounded-3xl p-4 sm:p-6 shadow-lg">
-        <p class="text-center text-xs sm:text-sm uppercase tracking-widest text-pink-600 font-semibold mb-3">
-          🎶 Nossa música para 2027 🎶
-        </p>
-        <div class="video-aspect shadow-md border border-pink-100">
+      <!-- Player da Música 2 -->
+      <div class="mt-10 max-w-xl mx-auto bg-white/90 border border-pink-200 rounded-2xl p-4 sm:p-5 shadow-md">
+        <div class="flex items-center justify-between gap-3 mb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-full bg-pink-500 text-white flex items-center justify-center text-base">🎵</span>
+            <div class="text-left">
+              <p class="text-xs uppercase tracking-wider text-pink-600 font-semibold">Tocando agora</p>
+              <p id="music2Status" class="text-xs sm:text-sm text-neutral-700 font-medium">Nossa música de 2027</p>
+            </div>
+          </div>
+          <button
+            id="toggleMusic2Btn"
+            type="button"
+            class="px-4 py-2 rounded-full bg-pink-100 hover:bg-pink-200 text-pink-700 text-xs font-semibold transition-colors cursor-pointer"
+          >
+            Pausar / Tocar
+          </button>
+        </div>
+
+        <div class="video-aspect">
           <div id="ytPlayer2"></div>
         </div>
       </div>
 
-      <!-- Card com a Carta Final exatamente como solicitado -->
-      <article class="max-w-3xl mx-auto bg-white rounded-3xl p-7 sm:p-12 shadow-2xl border border-pink-200 relative overflow-hidden">
-        <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-pink-300 via-pink-500 to-rose-400"></div>
+      <!-- Declaração romântica -->
+      <article class="mt-10 sm:mt-12 bg-white/95 border border-pink-200/90 rounded-3xl p-6 sm:p-10 md:p-12 shadow-xl max-w-4xl mx-auto">
+        <p class="text-base sm:text-xl leading-relaxed sm:leading-loose text-neutral-800 whitespace-pre-line font-normal">Feliz Ano Novo minha princesa mais gostosa desse mundo inteirinhooo❤️ Meu amor quero que você saiba o quanto sou grato a Deus por ter colocado você na minha vida minha vida. Obrigado por cada carinho, cada sorriso, cada conversa e por fazer parte dos meus dias e você tornou meu 2026 muito mais leve e muito bonito e especial um ano melhor que muitos outros que já vivi. Sou muito feliz por ter você comigo minha pequenina. Que Deus continue cuidando da gente e abençoando nosso amor e permitindo que a gente viva muitos e muitos momentos juntinhos. Te desejo um ano cheio de felicidade, paz e coisas lindas, pq você merece o mundo todinho. Te amo muitão minha princesa VIVA 2027 JUNTOS PRA SEMPRE NA SAUDE OU NA DUENÇA</p>
 
-        <div class="text-center mb-6">
-          <span class="text-3xl sm:text-4xl">💌</span>
-        </div>
-
-        <p class="text-neutral-800 text-base sm:text-lg leading-relaxed sm:leading-loose text-center font-normal">
-          Feliz Ano Novo minha princesa mais gostosa desse mundo inteirinhooo❤️ Meu amor quero que você saiba o quanto sou grato a Deus por ter colocado você na minha vida minha vida. Obrigado por cada carinho, cada sorriso, cada conversa e por fazer parte dos meus dias e você tornou meu 2026 muito mais leve e muito bonito e especial um ano melhor que muitos outros que já vivi. Sou muito feliz por ter você comigo minha pequenina. Que Deus continue cuidando da gente e abençoando nosso amor e permitindo que a gente viva muitos e muitos momentos juntinhos. Te desejo um ano cheio de felicidade, paz e coisas lindas, pq você merece o mundo todinho. Te amo muitão minha princesa VIVA 2027 JUNTOS PRA SEMPRE NA SAUDE OU NA DUENÇA
-        </p>
-
-        <div class="mt-8 pt-6 border-t border-pink-100 text-center">
-          <p class="font-script text-3xl sm:text-4xl text-pink-600">
-            Com todo o meu amor, para sempre seu ❤️
-          </p>
+        <div class="mt-8 pt-6 border-t border-pink-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <span class="font-script text-2xl sm:text-3xl text-pink-600">Com todo o meu amor, pra sempre ❤️</span>
+          <button
+            id="btnRestart"
+            type="button"
+            class="px-6 py-2.5 rounded-full border border-pink-300 text-pink-700 hover:bg-pink-50 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+          >
+            Voltar ao início
+          </button>
         </div>
       </article>
-
-      <!-- Botão para rever desde o início -->
-      <div class="text-center mt-10 pb-6">
-        <button
-          type="button"
-          onclick="goToScreen1()"
-          class="text-xs sm:text-sm text-pink-600 hover:text-pink-700 font-medium underline underline-offset-4 cursor-pointer"
-        >
-          ✨ Ver novamente do início
-        </button>
-      </div>
     </div>
   </section>
 
@@ -602,24 +434,48 @@
   <script src="https://www.youtube.com/iframe_api"></script>
 
   <script>
-    /* =========================================================
-       1. CONTADOR DE TEMPO DESDE 16/03/2026 ATÉ AGORA
-       ========================================================= */
-    const startDate = new Date('2026-03-16T00:00:00');
+    // =========================================================
+    // FALLBACK VISUAL DISCRETO PARA FOTOS
+    // =========================================================
+    function handlePhotoError(imgElement, fileName) {
+      try {
+        if (imgElement.dataset.fallbackApplied) return;
+        imgElement.dataset.fallbackApplied = 'true';
+
+        const parent = imgElement.parentElement;
+        imgElement.style.display = 'none';
+
+        const fallback = document.createElement('div');
+        fallback.className =
+          'w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-pink-100 via-rose-50 to-pink-200 text-pink-700 p-6 text-center';
+        fallback.innerHTML = `
+          <span class="text-4xl mb-2">📸</span>
+          <p class="font-semibold text-sm">${fileName}</p>
+          <p class="text-xs text-pink-600/80 mt-1">Coloque este arquivo na mesma pasta do site</p>
+        `;
+        parent.appendChild(fallback);
+      } catch (err) {
+        console.error('Erro no fallback da imagem:', err);
+      }
+    }
+
+    // =========================================================
+    // CONTADOR EM TEMPO REAL DESDE 16/03/2026
+    // =========================================================
+    const START_DATE = new Date(2026, 2, 16, 0, 0, 0);
 
     function updateCounter() {
       const now = new Date();
-      let diffMs = now - startDate;
+      let diff = now.getTime() - START_DATE.getTime();
+      if (diff < 0) diff = 0;
 
-      if (diffMs < 0) diffMs = 0;
-
-      const totalSeconds = Math.floor(diffMs / 1000);
-      const days = Math.floor(totalSeconds / (3600 * 24));
-      const hours = Math.floor((totalSeconds % (3600 * 24)) / 3600);
+      const totalSeconds = Math.floor(diff / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
       const minutes = Math.floor((totalSeconds % 3600) / 60);
       const seconds = totalSeconds % 60;
 
-      document.getElementById('countDays').textContent = days;
+      document.getElementById('countDays').textContent = String(days);
       document.getElementById('countHours').textContent = String(hours).padStart(2, '0');
       document.getElementById('countMinutes').textContent = String(minutes).padStart(2, '0');
       document.getElementById('countSeconds').textContent = String(seconds).padStart(2, '0');
@@ -628,341 +484,349 @@
     updateCounter();
     setInterval(updateCounter, 1000);
 
-    /* =========================================================
-       2. FOGOS DE ARTIFÍCIO EM TONS DE ROSA (CANVAS HTML5)
-       ========================================================= */
+    // =========================================================
+    // FOGOS DE ARTIFÍCIO ROSA (CANVAS)
+    // =========================================================
     const canvas = document.getElementById('fireworksCanvas');
     const ctx = canvas.getContext('2d');
-    let cw = window.innerWidth;
-    let ch = window.innerHeight;
-    let fireworks = [];
-    let particles = [];
-    let fireworksActive = true;
-
-    const pinkPalette = [
-      '#ff1493', // rosa choque
-      '#ff4d94', // rosa vibrante
-      '#ff85b3', // rosa médio
-      '#ffc2dc', // rosa pastel
-      '#e0218a', // magenta
-      '#fff0f6', // branco rosado
-      '#ff66a3'  // rosa doce
-    ];
 
     function resizeCanvas() {
-      cw = window.innerWidth;
-      ch = window.innerHeight;
-      canvas.width = cw;
-      canvas.height = ch;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
     }
-
-    window.addEventListener('resize', resizeCanvas);
     resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
 
-    class Firework {
-      constructor() {
-        this.x = Math.random() * cw;
-        this.y = ch;
-        this.targetX = Math.random() * (cw * 0.8) + cw * 0.1;
-        this.targetY = Math.random() * (ch * 0.45) + ch * 0.08;
-        this.speed = Math.random() * 2 + 5.5;
-        this.angle = Math.atan2(this.targetY - this.y, this.targetX - this.x);
-        this.vx = Math.cos(this.angle) * this.speed;
-        this.vy = Math.sin(this.angle) * this.speed;
-        this.color = pinkPalette[Math.floor(Math.random() * pinkPalette.length)];
-        this.trail = [];
-      }
-
-      update(index) {
-        this.trail.push({ x: this.x, y: this.y });
-        if (this.trail.length > 6) this.trail.shift();
-
-        this.x += this.vx;
-        this.y += this.vy;
-
-        const dist = Math.hypot(this.targetX - this.x, this.targetY - this.y);
-        if (dist < 14 || this.y <= this.targetY) {
-          createExplosion(this.x, this.y, this.color);
-          fireworks.splice(index, 1);
-        }
-      }
-
-      draw() {
-        ctx.beginPath();
-        if (this.trail.length > 0) {
-          ctx.moveTo(this.trail[0].x, this.trail[0].y);
-          ctx.lineTo(this.x, this.y);
-        } else {
-          ctx.moveTo(this.x, this.y);
-          ctx.lineTo(this.x, this.y + 4);
-        }
-        ctx.strokeStyle = this.color;
-        ctx.lineWidth = 2;
-        ctx.stroke();
-      }
-    }
+    const PINK_PALETTE = [
+      '#ff4d94',
+      '#ff85b3',
+      '#ffc2dc',
+      '#ff1e7a',
+      '#f472b6',
+      '#ffffff'
+    ];
 
     class Particle {
-      constructor(x, y, baseColor) {
+      constructor(x, y, color) {
         this.x = x;
         this.y = y;
         const angle = Math.random() * Math.PI * 2;
-        const speed = Math.random() * 4.5 + 1.2;
+        const speed = Math.random() * 5.2 + 1.4;
         this.vx = Math.cos(angle) * speed;
         this.vy = Math.sin(angle) * speed;
-        this.friction = 0.965;
-        this.gravity = 0.045;
         this.alpha = 1;
-        this.decay = Math.random() * 0.012 + 0.009;
-        this.size = Math.random() * 2.4 + 1;
-        this.color = Math.random() > 0.35
-          ? baseColor
-          : pinkPalette[Math.floor(Math.random() * pinkPalette.length)];
+        this.decay = Math.random() * 0.016 + 0.01;
+        this.gravity = 0.055;
+        this.color = color;
+        this.size = Math.random() * 2.8 + 1.2;
       }
-
-      update(index) {
-        this.vx *= this.friction;
-        this.vy *= this.friction;
-        this.vy += this.gravity;
+      update() {
+        this.vx *= 0.985;
+        this.vy = this.vy * 0.985 + this.gravity;
         this.x += this.vx;
         this.y += this.vy;
         this.alpha -= this.decay;
-
-        if (this.alpha <= 0) {
-          particles.splice(index, 1);
-        }
       }
-
       draw() {
         ctx.save();
         ctx.globalAlpha = Math.max(this.alpha, 0);
+        ctx.fillStyle = this.color;
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = this.color;
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fillStyle = this.color;
-        ctx.shadowBlur = 10;
-        ctx.shadowColor = this.color;
         ctx.fill();
         ctx.restore();
       }
     }
 
-    function createExplosion(x, y, color) {
-      const count = 48 + Math.floor(Math.random() * 28);
-      for (let i = 0; i < count; i++) {
-        particles.push(new Particle(x, y, color));
+    class Firework {
+      constructor() {
+        this.x = Math.random() * canvas.width * 0.8 + canvas.width * 0.1;
+        this.y = canvas.height;
+        this.targetY = Math.random() * canvas.height * 0.45 + canvas.height * 0.08;
+        this.speed = Math.random() * 3.5 + 6.5;
+        this.color = PINK_PALETTE[Math.floor(Math.random() * PINK_PALETTE.length)];
+        this.exploded = false;
+        this.particles = [];
+      }
+      update() {
+        if (!this.exploded) {
+          this.y -= this.speed;
+          this.speed *= 0.985;
+          if (this.y <= this.targetY || this.speed < 1.8) {
+            this.exploded = true;
+            const count = Math.floor(Math.random() * 38) + 48;
+            for (let i = 0; i < count; i++) {
+              this.particles.push(new Particle(this.x, this.y, this.color));
+            }
+          }
+        } else {
+          for (let i = this.particles.length - 1; i >= 0; i--) {
+            this.particles[i].update();
+            if (this.particles[i].alpha <= 0) {
+              this.particles.splice(i, 1);
+            }
+          }
+        }
+      }
+      draw() {
+        if (!this.exploded) {
+          ctx.save();
+          ctx.fillStyle = this.color;
+          ctx.shadowBlur = 10;
+          ctx.shadowColor = this.color;
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        } else {
+          this.particles.forEach((p) => p.draw());
+        }
+      }
+      isDone() {
+        return this.exploded && this.particles.length === 0;
       }
     }
 
-    let lastLaunch = 0;
-    function animateFireworks(timestamp) {
-      if (fireworksActive) {
-        ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
-        ctx.fillRect(0, 0, cw, ch);
+    let fireworks = [];
+    let launchTimer = 0;
 
-        if (timestamp - lastLaunch > 520 + Math.random() * 550) {
-          fireworks.push(new Firework());
-          if (Math.random() > 0.55) {
-            fireworks.push(new Firework());
-          }
-          lastLaunch = timestamp;
-        }
+    function animateFireworks() {
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.18)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        for (let i = fireworks.length - 1; i >= 0; i--) {
-          fireworks[i].update(i);
-          if (fireworks[i]) fireworks[i].draw();
-        }
+      launchTimer++;
+      if (launchTimer % 26 === 0) {
+        fireworks.push(new Firework());
+      }
 
-        for (let i = particles.length - 1; i >= 0; i--) {
-          particles[i].update(i);
-          if (particles[i]) particles[i].draw();
+      for (let i = fireworks.length - 1; i >= 0; i--) {
+        fireworks[i].update();
+        fireworks[i].draw();
+        if (fireworks[i].isDone()) {
+          fireworks.splice(i, 1);
         }
       }
 
       requestAnimationFrame(animateFireworks);
     }
+    animateFireworks();
 
-    /* =========================================================
-       3. CORAÇÕES FLUTUANTES SUTIS NAS TELAS 2 E 3
-       ========================================================= */
-    function populateHearts(containerId, count = 12) {
+    // =========================================================
+    // CORAÇÕES FLUTUANTES
+    // =========================================================
+    function spawnHearts(containerId, count = 12) {
       const container = document.getElementById(containerId);
       if (!container || container.childElementCount > 0) return;
+      const symbols = ['❤️', '💖', '💕', '💗'];
 
-      const emojis = ['💗', '💕', '🌸', '💖'];
       for (let i = 0; i < count; i++) {
-        const span = document.createElement('span');
-        span.className = 'floating-heart';
-        span.textContent = emojis[i % emojis.length];
-        span.style.left = `${Math.random() * 96}%`;
-        span.style.fontSize = `${Math.random() * 14 + 12}px`;
-        span.style.animationDuration = `${Math.random() * 8 + 10}s`;
-        span.style.animationDelay = `${Math.random() * 6}s`;
-        container.appendChild(span);
+        const heart = document.createElement('span');
+        heart.className = 'floating-heart';
+        heart.textContent = symbols[i % symbols.length];
+        heart.style.left = `${Math.random() * 100}%`;
+        heart.style.fontSize = `${Math.random() * 14 + 14}px`;
+        heart.style.animationDuration = `${Math.random() * 7 + 8}s`;
+        heart.style.animationDelay = `${Math.random() * 6}s`;
+        container.appendChild(heart);
       }
     }
 
-    /* =========================================================
-       4. UPLOAD / TROCA DE FOTOS PELO USUÁRIO
-       ========================================================= */
-    let currentPhotoTargetId = null;
-    const globalPhotoInput = document.getElementById('globalPhotoInput');
+    // =========================================================
+    // NAVEGAÇÃO ENTRE TELAS + FADE-IN DAS 6 FOTOS
+    // =========================================================
+    const screen1 = document.getElementById('screen1');
+    const screen2 = document.getElementById('screen2');
+    const screen3 = document.getElementById('screen3');
 
-    function triggerPhotoUpload(imgId) {
-      currentPhotoTargetId = imgId;
-      globalPhotoInput.value = '';
-      globalPhotoInput.click();
+    function showScreen(targetScreen) {
+      [screen1, screen2, screen3].forEach((s) => s.classList.remove('active'));
+      targetScreen.classList.add('active');
+      targetScreen.scrollTop = 0;
     }
 
-    globalPhotoInput.addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file || !currentPhotoTargetId) return;
+    function revealPhotosSequentially() {
+      const cards = document.querySelectorAll('#gallery2026 .photo-reveal');
+      cards.forEach((card, idx) => {
+        card.classList.remove('visible');
+        setTimeout(() => {
+          card.classList.add('visible');
+        }, 350 + idx * 650);
+      });
+    }
 
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        const imgEl = document.getElementById(currentPhotoTargetId);
-        if (imgEl) {
-          imgEl.src = event.target.result;
-        }
-      };
-      reader.readAsDataURL(file);
+    document.getElementById('btnGoScreen2').addEventListener('click', () => {
+      showScreen(screen2);
+      spawnHearts('heartsLayer2', 12);
+      revealPhotosSequentially();
     });
 
-    /* =========================================================
-       5. YOUTUBE IFRAME API (MÚSICAS 1 E 2)
-       ========================================================= */
+    document.getElementById('btnGoScreen3').addEventListener('click', () => {
+      try {
+        if (player1 && typeof player1.pauseVideo === 'function') {
+          player1.pauseVideo();
+        }
+      } catch (e) {}
+
+      showScreen(screen3);
+      spawnHearts('heartsLayer3', 14);
+
+      try {
+        if (player2 && typeof player2.playVideo === 'function') {
+          player2.playVideo();
+        }
+      } catch (e) {}
+    });
+
+    document.getElementById('btnSkipMusic1').addEventListener('click', () => {
+      document.getElementById('btnGoScreen3').classList.add('show');
+      document.getElementById('btnGoScreen3').click();
+    });
+
+    document.getElementById('btnRestart').addEventListener('click', () => {
+      try {
+        if (player2 && typeof player2.pauseVideo === 'function') {
+          player2.pauseVideo();
+        }
+      } catch (e) {}
+      showScreen(screen1);
+    });
+
+    // =========================================================
+    // YOUTUBE IFRAME API (MÚSICA 1 E MÚSICA 2)
+    // =========================================================
+    const VIDEO_1_ID = '9M523CRR5x0';
+    const VIDEO_2_ID = 'WfwjG__GmwE';
+
     let player1 = null;
     let player2 = null;
-    let ytReady = false;
+    let player1Ready = false;
+    let player2Ready = false;
+    let progressInterval = null;
+
+    const bigPlayBtn = document.getElementById('bigPlayBtn');
+    const playIcon = document.getElementById('playIcon');
+    const pauseIcon = document.getElementById('pauseIcon');
+    const music1Status = document.getElementById('music1Status');
+    const btnGoScreen3 = document.getElementById('btnGoScreen3');
+
+    function formatTime(sec) {
+      if (!sec || isNaN(sec)) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${String(s).padStart(2, '0')}`;
+    }
 
     function onYouTubeIframeAPIReady() {
-      ytReady = true;
-
       player1 = new YT.Player('ytPlayer1', {
-        videoId: '9M523CRR5x0',
+        videoId: VIDEO_1_ID,
         playerVars: {
+          playsinline: 1,
           rel: 0,
-          modestbranding: 1,
-          playsinline: 1
+          modestbranding: 1
         },
         events: {
+          onReady: () => {
+            player1Ready = true;
+          },
           onStateChange: (event) => {
             if (event.data === YT.PlayerState.PLAYING) {
-              hidePlayOverlay1();
-              document.getElementById('song1Status').textContent =
-                'Ouvindo a nossa música... aproveita cada segundo amor 💗';
-            }
-            if (event.data === YT.PlayerState.ENDED) {
-              showNextButton();
+              playIcon.classList.add('hidden');
+              pauseIcon.classList.remove('hidden');
+              music1Status.textContent = 'Escutando nossa música... ❤️';
+              startMusic1Progress();
+            } else if (event.data === YT.PlayerState.PAUSED) {
+              playIcon.classList.remove('hidden');
+              pauseIcon.classList.add('hidden');
+              music1Status.textContent = 'Pausada — toque para continuar';
+              stopMusic1Progress();
+            } else if (event.data === YT.PlayerState.ENDED) {
+              playIcon.classList.remove('hidden');
+              pauseIcon.classList.add('hidden');
+              music1Status.textContent = 'Música finalizada! Agora clique no botão abaixo 💖';
+              stopMusic1Progress();
+              btnGoScreen3.classList.add('show');
             }
           }
         }
       });
 
       player2 = new YT.Player('ytPlayer2', {
-        videoId: 'WfwjG__GmwE',
+        videoId: VIDEO_2_ID,
         playerVars: {
+          playsinline: 1,
           rel: 0,
-          modestbranding: 1,
-          playsinline: 1
+          modestbranding: 1
+        },
+        events: {
+          onReady: () => {
+            player2Ready = true;
+          },
+          onStateChange: (event) => {
+            const statusEl = document.getElementById('music2Status');
+            if (event.data === YT.PlayerState.PLAYING) {
+              statusEl.textContent = 'Tocando nossa música de 2027 ❤️';
+            } else if (event.data === YT.PlayerState.PAUSED) {
+              statusEl.textContent = 'Pausada';
+            }
+          }
         }
       });
     }
 
-    function hidePlayOverlay1() {
-      const overlay = document.getElementById('playOverlay1');
-      if (overlay) {
-        overlay.style.opacity = '0';
-        overlay.style.pointerEvents = 'none';
+    function startMusic1Progress() {
+      stopMusic1Progress();
+      progressInterval = setInterval(() => {
+        try {
+          if (!player1Ready || typeof player1.getCurrentTime !== 'function') return;
+          const current = player1.getCurrentTime();
+          const duration = player1.getDuration();
+          if (duration > 0) {
+            const pct = Math.min(100, (current / duration) * 100);
+            document.getElementById('music1ProgressBar').style.width = `${pct}%`;
+            document.getElementById('music1Current').textContent = formatTime(current);
+            document.getElementById('music1Duration').textContent = formatTime(duration);
+          }
+        } catch (e) {}
+      }, 500);
+    }
+
+    function stopMusic1Progress() {
+      if (progressInterval) {
+        clearInterval(progressInterval);
+        progressInterval = null;
       }
     }
 
-    function startSong1() {
-      hidePlayOverlay1();
-      if (player1 && typeof player1.playVideo === 'function') {
-        player1.playVideo();
+    bigPlayBtn.addEventListener('click', () => {
+      try {
+        if (!player1Ready || typeof player1.getPlayerState !== 'function') {
+          music1Status.textContent = 'Carregando player do YouTube...';
+          return;
+        }
+        const state = player1.getPlayerState();
+        if (state === YT.PlayerState.PLAYING) {
+          player1.pauseVideo();
+        } else {
+          player1.playVideo();
+        }
+      } catch (e) {
+        music1Status.textContent = 'Use o player do YouTube abaixo para tocar.';
       }
-    }
-
-    function showNextButton() {
-      const wrapper = document.getElementById('btnNextWrapper');
-      if (wrapper) {
-        wrapper.classList.add('show');
-      }
-      document.getElementById('song1Status').textContent =
-        'Música finalizada! Agora clica no botão abaixo, amor ❤️';
-    }
-
-    /* =========================================================
-       6. NAVEGAÇÃO ENTRE AS 3 TELAS
-       ========================================================= */
-    const screen1 = document.getElementById('screen1');
-    const screen2 = document.getElementById('screen2');
-    const screen3 = document.getElementById('screen3');
-
-    document.getElementById('btnGoScreen2').addEventListener('click', () => {
-      fireworksActive = false;
-      screen1.classList.remove('active');
-      screen2.classList.add('active');
-      screen2.scrollTop = 0;
-
-      populateHearts('heartsLayer2', 12);
-
-      // Revela as 6 fotos uma por uma com efeito fade-in
-      const cards = screen2.querySelectorAll('.photo-reveal');
-      cards.forEach((card, index) => {
-        card.classList.remove('visible');
-        setTimeout(() => {
-          card.classList.add('visible');
-        }, 450 + index * 550);
-      });
     });
 
-    function goToScreen3() {
-      // Pausa a primeira música
-      if (player1 && typeof player1.pauseVideo === 'function') {
-        try {
-          player1.pauseVideo();
-        } catch (err) {
-          console.warn(err);
-        }
-      }
-
-      screen2.classList.remove('active');
-      screen3.classList.add('active');
-      screen3.scrollTop = 0;
-
-      populateHearts('heartsLayer3', 14);
-
-      // Tenta iniciar a segunda música automaticamente com o clique do usuário
-      if (player2 && typeof player2.playVideo === 'function') {
-        try {
-          player2.playVideo();
-        } catch (err) {
-          console.warn(err);
-        }
-      }
-    }
-
-    document.getElementById('btnGoScreen3').addEventListener('click', goToScreen3);
-
-    function goToScreen1() {
-      if (player2 && typeof player2.pauseVideo === 'function') {
-        try {
+    document.getElementById('toggleMusic2Btn').addEventListener('click', () => {
+      try {
+        if (!player2Ready || typeof player2.getPlayerState !== 'function') return;
+        const state = player2.getPlayerState();
+        if (state === YT.PlayerState.PLAYING) {
           player2.pauseVideo();
-        } catch (err) {
-          console.warn(err);
+        } else {
+          player2.playVideo();
         }
-      }
-      screen3.classList.remove('active');
-      screen2.classList.remove('active');
-      screen1.classList.add('active');
-      fireworksActive = true;
-    }
-
-    // Inicia animação dos fogos ao carregar a página
-    window.onload = function () {
-      requestAnimationFrame(animateFireworks);
-    };
+      } catch (e) {}
+    });
   </script>
 </body>
 </html>
